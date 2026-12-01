@@ -142,9 +142,9 @@ def main():
     t0 = time.time()
     nb = len(train_loader)
 
-    # Handle Data-dependent initialisation
+    # Handle Data-dependent initialization
     if not args.no_init:
-        # Take 500 shuffled image for initalisation
+        # Take 500 shuffled image for initialization
         init_xb, _ = next(iter(init_loader))
         model.data_dependent_init(init_xb.to(dev))
 
@@ -156,10 +156,8 @@ def main():
 
         model.train()
         loss_sum, correct = 0., 0
-        
-        # 3. Iterálás a DataLoaderen keresztül
+
         for xb, yb in train_loader:
-            # Csak az aktuális kis batchet küldjük a GPU-ra!
             xb, yb = xb.to(dev, non_blocking=True), yb.to(dev, non_blocking=True)
             
             logits = model(xb)
