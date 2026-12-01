@@ -6,7 +6,7 @@ PyTorch implementation of [Weight Normalization: A Simple Reparameterization to 
 
 - `w = g * v / ||v||`, one `(g, v)` pair per output filter (`WNConv2d`); NIN layers and the output layer are 1x1 convs.
 - Data-dependent initialization (sec. 3): `g = 1/sigma`, `b = -mu/sigma` from one batch of 500 images.
-- Mean-only batch norm (sec. 4), plus full batch norm and a "normal" parameterisation as baselines.
+- Mean-only batch norm (sec. 4), plus full batch norm and a "normal" parametrization as baselines.
 - Modes: `wn_mobn` (WN + mean-only BN), `wn`, `bn`, `none_fixg` (Lasagne `InitLayer` baseline: `w = g*v` with fixed `g`), `none` (`w` trained directly).
 - ZCA whitening as in the official code (`zca.py`), exact Lasagne-style Adam (`lasagne_adam.py`, optional).
 
