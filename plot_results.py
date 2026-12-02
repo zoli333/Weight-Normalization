@@ -56,6 +56,9 @@ def draw(ax, data, key, scale=1.0, first_epoch=0):
         y = d[key][:, m] * scale
         ax.plot(x, y.mean(0), color=colour, lw=1.8, label=label)
         ax.fill_between(x, y.min(0), y.max(0), color=colour, alpha=0.2, lw=0)
+        # NEW: thin lines per seed
+        for i in range(y.shape[0]):
+            ax.plot(x, y[i], color=colour, lw=0.7, alpha=0.6, ls="--")
     ax.axvline(100, color="k", ls=":", lw=1)                      # lr decay + beta1 = 0.5 starts here
     ax.grid(alpha=0.3)
     ax.set_xlabel("epoch")
